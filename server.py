@@ -3,8 +3,9 @@ from pathlib import Path
 from flask import Flask, request, Response, send_file
 from deepagents import create_deep_agent
 from tool import buscar_incidentes
-from prompt import SYSTEM_PROMPT
 from config import AGENT_MODEL, STORE_DISPLAY_NAME
+
+SYSTEM_PROMPT = Path("prompt.md").read_text(encoding="utf-8")
 
 app = Flask(__name__)
 
